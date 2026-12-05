@@ -1,17 +1,17 @@
 /* Custom JavaScript for Django Admin DPIT-CMS */
 
 document.addEventListener('DOMContentLoaded', function() {
-    // 1. Плавное появление элементов
+    // 1. Плавное появление элементов (с ограничением задержки, чтобы дашборд открывался быстро)
     const cards = document.querySelectorAll('.card, .small-box');
     cards.forEach((card, index) => {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        card.style.transform = 'translateY(14px)';
+        card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
         
         setTimeout(() => {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
-        }, 100 * index);
+        }, Math.min(40 * index, 360));
     });
 
     // 2. Улучшение поиска в дашборде (если мы на нем)

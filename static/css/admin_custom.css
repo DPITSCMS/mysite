@@ -27,9 +27,10 @@
     --text-muted: #64748b;
 
     /* Layout */
-    --sidebar-width: 300px;
+    --sidebar-width: 270px;
     --sidebar-collapsed-width: 73px;
-    --header-height: 50px;
+    --header-height: 54px;
+    --lte-sidebar-width: 270px;
 }
 
 /* Global Styles */
@@ -58,83 +59,46 @@ body {
     background: var(--p-accent);
 }
 
-/* Layout Wrappers */
+/* Layout Wrappers (AdminLTE 4 + fallback v3) */
+.app-wrapper,
+.app-main,
 .wrapper,
 .content-wrapper {
     background-color: var(--p-bg) !important;
 }
 
-/* Sidebar Styling - Sleek & Modern */
-.main-sidebar {
+/* Sidebar Styling - AdminLTE 4 Compatible */
+.app-sidebar {
     background: var(--p-surface) !important;
     border-right: 1px solid var(--glass-border) !important;
     box-shadow: none !important;
-    width: var(--sidebar-width) !important;
-    overflow-x: hidden !important;
-    transition: width 0.3s ease-in-out, margin-left 0.3s ease-in-out !important;
 }
 
-.main-sidebar::before {
-    width: var(--sidebar-width) !important;
-    transition: width 0.3s ease-in-out !important;
-}
-
-/* Layout adjustments for the new width */
-@media (min-width: 992px) {
-
-    .content-wrapper,
-    .main-header,
-    .main-footer {
-        margin-left: var(--sidebar-width) !important;
-        transition: margin-left 0.3s ease-in-out !important;
-    }
-
-    /* Support for AdminLTE collapsed state */
-    body.sidebar-collapse .main-sidebar,
-    body.sidebar-collapse .main-sidebar::before {
-        width: var(--sidebar-collapsed-width) !important;
-    }
-
-    body.sidebar-collapse .content-wrapper,
-    body.sidebar-collapse .main-header,
-    body.sidebar-collapse .main-footer {
-        margin-left: var(--sidebar-collapsed-width) !important;
-    }
-}
-
-/* Responsive (Mobile/Tablet) */
-@media (max-width: 991.98px) {
-    .main-sidebar {
-        margin-left: calc(var(--sidebar-width) * -1) !important;
-    }
-
-    body.sidebar-open .main-sidebar {
-        margin-left: 0 !important;
-    }
-
-    .content-wrapper,
-    .main-header,
-    .main-footer {
-        margin-left: 0 !important;
-    }
-}
-
-/* Remove internal sidebar scroll */
-.sidebar {
-    padding-right: 0 !important;
-    padding-left: 0 !important;
-    overflow-x: hidden !important;
-}
-
-.brand-link {
+.app-sidebar .sidebar-brand {
     background: transparent !important;
     border-bottom: 1px solid var(--glass-border) !important;
-    padding: 1rem 0.75rem !important;
+    padding: 0.85rem 1rem !important;
+}
+
+.app-sidebar .sidebar-brand .brand-link {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.app-sidebar .brand-image,
+.brand-link .brand-image {
+    max-height: 34px !important;
+    width: auto !important;
+    object-fit: contain;
 }
 
 .brand-text {
     font-weight: 700 !important;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     background: linear-gradient(90deg, #fff, var(--p-accent));
     -webkit-background-clip: text;
@@ -142,52 +106,137 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
-.nav-sidebar .nav-item {
-    width: var(--sidebar-width) !important;
-    margin: 2px 8px;
+.sidebar-wrapper {
+    padding: 0.5rem 0.5rem 1.5rem !important;
 }
 
-.nav-sidebar .nav-link {
-    width: var(--sidebar-width) !important;
-    border-radius: 8px !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    padding: 6px 12px !important;
-    font-size: 0.85rem !important;
+.sidebar-menu .nav-header {
+    color: var(--text-muted) !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 0.75rem 0.35rem !important;
 }
 
-.nav-sidebar .nav-link i {
-    font-size: 1rem;
-    margin-right: 8px !important;
+.sidebar-menu .nav-item {
+    margin: 2px 0;
 }
 
-.nav-sidebar .nav-link:hover {
-    width: var(--sidebar-width) !important;
+.sidebar-menu .nav-link {
+    border-radius: 10px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+    color: var(--text-secondary) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-menu .nav-link .nav-icon,
+.sidebar-menu .nav-link i {
+    font-size: 0.95rem;
+    width: 1.25rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-menu .nav-link:hover {
     background: var(--glass-bg) !important;
     color: #fff !important;
-    transform: translateX(3px);
 }
 
-.nav-sidebar .nav-link.active {
+.sidebar-menu .nav-link.active {
     background: var(--p-accent) !important;
     color: #fff !important;
-    box-shadow: 0 10px 20px var(--p-accent-glow) !important;
+    box-shadow: 0 6px 16px var(--p-accent-glow) !important;
 }
 
-/* Header / Navbar */
+.sidebar-menu .nav-treeview {
+    padding-left: 0.5rem;
+}
+
+.sidebar-menu .nav-treeview .nav-link {
+    font-size: 0.825rem !important;
+    padding: 0.4rem 0.75rem !important;
+}
+
+/* Header / Navbar (AdminLTE 4) */
+.app-header,
 .main-header {
-    background: rgba(10, 11, 13, 0.7) !important;
+    background: rgba(10, 11, 13, 0.85) !important;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--glass-border) !important;
 }
 
+.app-header .nav-link,
 .main-header .nav-link {
     color: var(--text-secondary) !important;
-    transition: color 0.3s;
+    transition: color 0.2s;
 }
 
+.app-header .nav-link:hover,
 .main-header .nav-link:hover {
-    color: var(--p-accent) !important;
+    color: #fff !important;
+}
+
+/* Footer (AdminLTE 4) */
+.app-footer,
+.main-footer {
+    background: var(--p-surface) !important;
+    border-top: 1px solid var(--glass-border) !important;
+    color: var(--text-muted) !important;
+}
+
+/* Dropdowns & List Groups (Bootstrap 5 Dark) */
+.dropdown-menu {
+    background: var(--p-surface) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--glass-shadow) !important;
+}
+
+.dropdown-item {
+    color: var(--text-primary) !important;
+    border-radius: 6px;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: rgba(99, 102, 241, 0.15) !important;
+    color: #fff !important;
+}
+
+.list-group-item {
+    background: transparent !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-primary) !important;
+}
+
+.list-group-item-action:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #fff !important;
+}
+
+/* Input Group Addons (Bootstrap 5 Dark) */
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: var(--text-secondary) !important;
+    border-radius: 8px !important;
+}
+
+.input-group > .form-control:not(:last-child) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.input-group > .input-group-text:last-child {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: none !important;
 }
 
 /* Cards - Premium Glassmorphism */
@@ -321,17 +370,67 @@ body {
 
 /* Custom login page integration */
 .login-page {
-    background: radial-gradient(circle at top left, #1e1b4b, #000) !important;
+    background: radial-gradient(circle at top left, #1e1b4b 0%, #0a0b0d 65%) !important;
+    min-height: 100vh !important;
+}
+
+.login-box {
+    width: min(400px, 92vw) !important;
+}
+
+.login-logo {
+    margin-bottom: 1.5rem !important;
+    text-align: center;
+}
+
+.login-logo img {
+    max-width: 96px !important;
+    max-height: 96px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(99, 102, 241, 0.35));
+}
+
+.login-box .card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .login-card-body {
     background: var(--p-card) !important;
     backdrop-filter: blur(20px);
-    border-radius: 24px !important;
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px !important;
     border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+    padding: 2rem !important;
+}
+
+.login-box-msg {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem !important;
+    padding: 0 !important;
+}
+
+.login-card-body .btn {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 0.75rem 1.5rem !important;
+    box-shadow: 0 6px 18px var(--p-accent-glow);
+}
+
+.login-card-body .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 24px var(--p-accent-glow) !important;
 }
 
 /* Hide Jazzmin version in footer */
+.app-footer .float-end.d-none.d-sm-inline,
 .main-footer .float-right.d-none.d-sm-inline {
     display: none !important;
 }
@@ -340,7 +439,7 @@ body {
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(16px);
     }
 
     to {
@@ -349,9 +448,11 @@ body {
     }
 }
 
+.app-content-header,
+.app-content,
 .content-header,
 .content {
-    animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: slideUp 0.45s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Custom adjustments for compact list view and change forms */

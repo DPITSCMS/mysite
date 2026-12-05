@@ -21,7 +21,7 @@
     </div>
 
     <!-- Основная статистика контента -->
-    <div class="row">
+    <div class="row g-3 mb-3">
         <div class="col-lg-3 col-md-6 col-sm-6">
             <div class="small-box bg-info">
                 <div class="inner">
@@ -94,7 +94,7 @@
     </div>
 
     <!-- Вторая строка статистики -->
-    <div class="row">
+    <div class="row g-3 mb-3">
         <div class="col-lg-3 col-md-6 col-sm-6">
             <div class="small-box bg-primary">
                 <div class="inner">
@@ -167,7 +167,7 @@
     </div>
 
     <!-- Третья строка статистики -->
-    <div class="row">
+    <div class="row g-3 mb-3">
         <div class="col-lg-3 col-md-6 col-sm-6">
             <div class="small-box bg-lightblue">
                 <div class="inner">
@@ -240,7 +240,7 @@
     </div>
 
     <!-- Быстрые действия и информация -->
-    <div class="row mt-3">
+    <div class="row g-3 mt-1">
         <!-- Быстрые действия -->
         <div class="col-lg-4 col-md-6">
             <div class="card card-outline card-success shadow-sm" style="transition: transform .2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
@@ -306,35 +306,35 @@
                             <i class="fas fa-star text-warning mr-2"></i>
                             <strong>Новые отзывы</strong>
                         </div>
-                        <span class="badge badge-warning badge-pill">{{ stats.reviews_pending_count }}</span>
+                        <span class="badge bg-warning text-dark rounded-pill">{{ stats.reviews_pending_count }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                         <div>
-                            <i class="fas fa-ticket-alt text-danger mr-2"></i>
+                            <i class="fas fa-ticket-alt text-danger me-2"></i>
                             <strong>Открытые тикеты</strong>
                         </div>
-                        <span class="badge badge-danger badge-pill">{{ stats.tickets_open_count }}</span>
+                        <span class="badge bg-danger rounded-pill">{{ stats.tickets_open_count }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                         <div>
-                            <i class="fas fa-shopping-cart text-purple mr-2"></i>
+                            <i class="fas fa-shopping-cart text-purple me-2"></i>
                             <strong>Новые заявки услуг</strong>
                         </div>
-                        <span class="badge badge-purple badge-pill">{{ stats.service_orders_new_count }}</span>
+                        <span class="badge bg-purple rounded-pill">{{ stats.service_orders_new_count }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                         <div>
-                            <i class="fas fa-shopping-basket text-success mr-2"></i>
+                            <i class="fas fa-shopping-basket text-success me-2"></i>
                             <strong>Новые заказы в корзине</strong>
                         </div>
-                        <span class="badge badge-success badge-pill">{{ stats.cart_orders_new_count }}</span>
+                        <span class="badge bg-success rounded-pill">{{ stats.cart_orders_new_count }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <i class="fas fa-users text-primary mr-2"></i>
+                            <i class="fas fa-users text-primary me-2"></i>
                             <strong>Всего пользователей</strong>
                         </div>
-                        <span class="badge badge-primary badge-pill">{{ stats.users_count }}</span>
+                        <span class="badge bg-primary rounded-pill">{{ stats.users_count }}</span>
                     </div>
                 </div>
                 <div class="card-footer text-center">
@@ -355,7 +355,7 @@
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Статус системы:</span>
-                            <span class="badge badge-success"><i class="fas fa-check-circle"></i> Активна</span>
+                            <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Активна</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Всего просмотров:</span>
@@ -393,7 +393,7 @@
                         <input type="text" id="appSearch" class="form-control search-input" placeholder="Поиск по разделам или моделям...">
                     </div>
                     <div class="card-tools d-none d-md-block">
-                        <span class="badge badge-pill badge-primary px-3 py-2" id="appCount">{{ app_list|length }} разделов всего</span>
+                        <span class="badge rounded-pill bg-primary px-3 py-2" id="appCount">{{ app_list|length }} разделов всего</span>
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -415,8 +415,8 @@
                                     </div>
                                 </div>
                                 <div class="app-actions">
-                                    <a href="{{ app.app_url }}" class="btn btn-xs btn-outline-info rounded-pill px-3" title="Открыть весь раздел {{ app.name }}">
-                                        Раздел <i class="fas fa-external-link-alt ml-1" style="font-size: 0.7rem;"></i>
+                                    <a href="{{ app.app_url }}" class="btn btn-sm btn-outline-info rounded-pill px-3" title="Открыть весь раздел {{ app.name }}">
+                                        Раздел <i class="fas fa-external-link-alt ms-1" style="font-size: 0.7rem;"></i>
                                     </a>
                                 </div>
                             </div>
@@ -438,14 +438,14 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row mt-4">
         <!-- История активности -->
         <div class="col-lg-12">
             <div class="card card-dark card-outline shadow-sm">
                 <div class="card-header d-flex align-items-center justify-content-between">
-                    <h3 class="card-title"><i class="fas fa-history mr-2 text-info"></i>Журнал последних действий</h3>
+                    <h3 class="card-title"><i class="fas fa-history me-2 text-info"></i>Журнал последних действий</h3>
                     <div class="card-tools">
-                        <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-xs btn-outline-light">Вся история</a>
+                        <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-sm btn-outline-light">Вся история</a>
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -470,7 +470,7 @@
                                             <span class="time text-muted small"><i class="far fa-clock mr-1"></i>{{ entry.action_time|date:"d.m H:i" }}</span>
                                             <span class="badge badge-dark-light" style="font-size: 0.65rem;">{{ entry.content_type|truncatechars:15 }}</span>
                                         </div>
-                                        <h6 class="mt-1 mb-0 font-weight-bold text-white text-truncate" title="{{ entry.object_repr }}">
+                                        <h6 class="mt-1 mb-0 fw-bold text-white text-truncate" title="{{ entry.object_repr }}">
                                             {{ entry.object_repr }}
                                         </h6>
                                     </div>
@@ -529,14 +529,14 @@
     <!-- Ссылка на сайт -->
     <div class="row mt-3 mb-4">
         <div class="col-12">
-            <div class="card shadow-sm" style="background-color: var(--admin-bg-card); border: 1px solid #444;">
+            <div class="card shadow-sm" style="background-color: var(--p-card); border: 1px solid var(--glass-border);">
                 <div class="card-body d-flex align-items-center justify-content-between p-3">
                     <div>
-                        <h5 class="mb-1 text-white" style="font-size: 1rem;"><i class="fas fa-globe text-info mr-2"></i>Быстрый доступ</h5>
+                        <h5 class="mb-1 text-white" style="font-size: 1rem;"><i class="fas fa-globe text-info me-2"></i>Быстрый доступ</h5>
                         <p class="mb-0 text-muted small">Перейдите на главную страницу сайта для просмотра публичной версии</p>
                     </div>
                     <a href="/" target="_blank" class="btn btn-outline-info btn-sm px-3">
-                        <i class="fas fa-external-link-alt mr-1"></i>Открыть сайт
+                        <i class="fas fa-external-link-alt me-1"></i>Открыть сайт
                     </a>
                 </div>
             </div>
