@@ -983,8 +983,27 @@ body.change-form #content-main > form > .row {
     --bs-gutter-y: 1.5rem;
 }
 
+body.change-form #content-main > form > .row > div[class*="col-"] {
+    min-width: 0;
+}
+
+body.change-form #content-main > form > .row > .col-lg-9 > .card {
+    overflow: hidden;
+}
+
 body.change-form #content-main > form > .row > .col-lg-9 > .card > .card-body {
     padding: 1.5rem !important;
+    min-width: 0;
+}
+
+/* Prevent Bootstrap .collapse class from hiding active horizontal tab panes */
+body.change-form .tab-content > .tab-pane.collapse:not(.active):not(.show) {
+    display: none !important;
+}
+
+body.change-form .tab-content > .tab-pane.collapse.active,
+body.change-form .tab-content > .tab-pane.collapse.show {
+    display: block !important;
 }
 
 /* Horizontal Tabs (#jazzy-tabs) */
@@ -1074,7 +1093,7 @@ body.change-form .form-group > .row > div[class*="col-"] {
     padding-right: 0;
 }
 
-body.change-form .form-group input[type="text"],
+body.change-form .form-group input[type="text"]:not(.vDateField):not(.vTimeField),
 body.change-form .form-group input[type="email"],
 body.change-form .form-group input[type="url"],
 body.change-form .form-group input[type="number"],
@@ -1088,6 +1107,80 @@ body.change-form .form-group .vURLField,
 body.change-form .form-group .select2-container {
     width: 100% !important;
     max-width: 100% !important;
+}
+
+/* ForeignKey Related Widget Wrapper (Select + Edit/Add/View Icons in one row) */
+body.change-form .related-widget-wrapper {
+    display: flex !important;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+body.change-form .related-widget-wrapper > select,
+body.change-form .related-widget-wrapper > .select2-container {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+}
+
+body.change-form .related-widget-wrapper-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+body.change-form .related-widget-wrapper-link:hover {
+    background: rgba(99, 102, 241, 0.18);
+    border-color: rgba(99, 102, 241, 0.45);
+}
+
+body.change-form .related-widget-wrapper-link img {
+    width: 16px;
+    height: 16px;
+}
+
+/* Date & DateTime Widgets in one clean row */
+body.change-form p.date,
+body.change-form p.datetime {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+    margin: 0;
+}
+
+body.change-form .vDateField,
+body.change-form .vTimeField {
+    width: 200px !important;
+    max-width: 100% !important;
+    flex: 0 1 200px;
+}
+
+body.change-form .datetimeshortcuts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin: 0 !important;
+}
+
+body.change-form .datetimeshortcuts a {
+    color: var(--p-accent-light);
+    font-weight: 500;
+}
+
+body.change-form .datetimeshortcuts a:hover {
+    color: #ffffff;
 }
 
 body.change-form .form-group textarea {
@@ -1235,8 +1328,11 @@ body.change-form #jazzy-actions input[type="submit"],
 body.change-form #jazzy-actions .btn {
     width: 100%;
     text-align: center;
-    padding: 0.58rem 1rem !important;
-    font-size: 0.86rem !important;
+    padding: 0.58rem 0.9rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    word-break: break-word;
     border-radius: 10px !important;
     justify-content: center;
 }
@@ -1305,6 +1401,13 @@ body.change-form #jazzy-actions .object-tools a:hover {
     background: rgba(255, 255, 255, 0.02) !important;
     padding: 1rem !important;
     margin-bottom: 1.25rem !important;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.inline-group .tabular {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .inline-group h2 {

@@ -4,7 +4,7 @@ from .models import News, NewsCategory, DailyEvent
 from .forms import NewsCategoryForm, NewsForm
 
 
-class DailyEventInline(admin.TabularInline):
+class DailyEventInline(admin.StackedInline):
     """Inline для отображения событий дня в админке новостей"""
     model = DailyEvent
     extra = 0
@@ -55,7 +55,6 @@ class NewsCategoryAdmin(admin.ModelAdmin):
             {
                 "fields": ("meta_title", "meta_keywords", "meta_description"),
                 "description": "Заполните мета-теги для улучшения поисковой выдачи (SEO). Тщательно подобранные заголовок и описание увеличивают кликабельность в поисковиках.",
-                "classes": ("collapse",),
             },
         ),
     )
@@ -100,7 +99,7 @@ class NewsAdmin(admin.ModelAdmin):
     # Поля для отображения в админке
     fieldsets = (
         (
-            None,
+            "Основная информация",
             {
                 "fields": (
                     "title",
@@ -110,14 +109,10 @@ class NewsAdmin(admin.ModelAdmin):
                     "image",
                     "content",
                     "views",
+                    "is_active",
                 )
             },
         ),
-        ("Кастомный вывод", {
-            "fields": ("news_date_display", "created_at_display"),
-            "description": "Кастомные заголовки столбцов для дат",
-            "classes": ("collapse",),
-        }),
         (
             "SEO настройки",
             {
@@ -127,14 +122,6 @@ class NewsAdmin(admin.ModelAdmin):
                     "meta_description",
                 ),
                 "description": "Укажите мета-теги, которые будут отображаться в результатах поиска Яндекса и Google. Это поможет привлечь больше целевых посетителей на страницу новости.",
-                "classes": ("collapse",),
-            },
-        ),
-        (
-            "Дополнительно",
-            {
-                "fields": ("is_active",),
-                "classes": ("collapse",),
             },
         ),
     )
