@@ -13,15 +13,22 @@
 <div class="col-12 admin-dashboard">
     {% get_admin_stats as stats %}
 
-    <!-- Заголовок дашборда -->
+    <!-- Command Center Hero -->
     <div class="dashboard-hero d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="dash-live-dot" title="Система активна"></span>
+                <span class="dash-clock" id="dashClock">DPIT-CMS Command Center</span>
+            </div>
             <h2 class="dashboard-title mb-1">
-                <i class="fas fa-tachometer-alt me-2 text-accent"></i>Панель управления
+                <span id="dashGreeting">Добро пожаловать</span>, {{ request.user.get_short_name|default:request.user.username }}
             </h2>
-            <p class="dashboard-subtitle mb-0">Обзор состояния системы и быстрый доступ к основным разделам</p>
+            <p class="dashboard-subtitle mb-0">Обзор состояния системы, ключевых метрик и быстрый доступ ко всем модулям</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" data-open-cmd class="btn btn-sm btn-dash-secondary">
+                <i class="fas fa-search me-2 text-accent"></i>Команды <kbd class="dpit-kbd ms-2">Ctrl K</kbd>
+            </button>
             <a href="{% url 'admin_dashboard' %}" class="btn btn-sm btn-dash-secondary">
                 <i class="fas fa-chart-line me-2"></i>Аналитика
             </a>
@@ -31,9 +38,19 @@
         </div>
     </div>
 
+    <!-- Фильтр групп KPI -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="dash-seg-group" id="kpiFilterGroup" role="tablist" aria-label="Фильтр показателей">
+            <button type="button" class="dash-seg-btn is-active" data-kpi-filter="all">Все показатели</button>
+            <button type="button" class="dash-seg-btn" data-kpi-filter="content">Контент</button>
+            <button type="button" class="dash-seg-btn" data-kpi-filter="business">Клиенты и заказы</button>
+            <button type="button" class="dash-seg-btn" data-kpi-filter="system">Система</button>
+        </div>
+    </div>
+
     <!-- Сетка KPI-статистики -->
-    <section class="kpi-grid mb-4" aria-label="Статистика системы">
-        <div class="small-box kpi-card bg-info">
+    <section class="kpi-grid mb-4" id="kpiGrid" aria-label="Статистика системы">
+        <div class="small-box kpi-card bg-info" data-kpi-group="content">
             <div class="inner">
                 <span class="kpi-label">Новостей</span>
                 <h3 class="kpi-value">{{ stats.news_count }}</h3>
@@ -45,7 +62,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-success">
+        <div class="small-box kpi-card bg-success" data-kpi-group="content">
             <div class="inner">
                 <span class="kpi-label">Проектов</span>
                 <h3 class="kpi-value">{{ stats.portfolio_count }}</h3>
@@ -57,7 +74,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-purple">
+        <div class="small-box kpi-card bg-purple" data-kpi-group="business">
             <div class="inner">
                 <span class="kpi-label">Услуг</span>
                 <h3 class="kpi-value">{{ stats.services_count }}</h3>
@@ -69,7 +86,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-warning">
+        <div class="small-box kpi-card bg-warning" data-kpi-group="business">
             <div class="inner">
                 <span class="kpi-label">Отзывов</span>
                 <h3 class="kpi-value">{{ stats.reviews_count }}</h3>
@@ -87,7 +104,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-primary">
+        <div class="small-box kpi-card bg-primary" data-kpi-group="business">
             <div class="inner">
                 <span class="kpi-label">Пользователей</span>
                 <h3 class="kpi-value">{{ stats.users_count }}</h3>
@@ -99,7 +116,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-danger">
+        <div class="small-box kpi-card bg-danger" data-kpi-group="business">
             <div class="inner">
                 <span class="kpi-label">Тикетов</span>
                 <h3 class="kpi-value">{{ stats.tickets_count }}</h3>
@@ -117,7 +134,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-secondary">
+        <div class="small-box kpi-card bg-secondary" data-kpi-group="content">
             <div class="inner">
                 <span class="kpi-label">Страниц</span>
                 <h3 class="kpi-value">{{ stats.pages_count }}</h3>
@@ -129,7 +146,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-dark">
+        <div class="small-box kpi-card bg-dark" data-kpi-group="content">
             <div class="inner">
                 <span class="kpi-label">Категорий</span>
                 <h3 class="kpi-value">{{ stats.news_categories_count }}</h3>
@@ -141,7 +158,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-lightblue">
+        <div class="small-box kpi-card bg-lightblue" data-kpi-group="content">
             <div class="inner">
                 <span class="kpi-label">База знаний</span>
                 <h3 class="kpi-value">{{ stats.kb_articles_count }}</h3>
@@ -153,7 +170,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-olive">
+        <div class="small-box kpi-card bg-olive" data-kpi-group="business">
             <div class="inner">
                 <span class="kpi-label">Заказов в корзине</span>
                 <h3 class="kpi-value">{{ stats.cart_orders_count }}</h3>
@@ -171,7 +188,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-maroon">
+        <div class="small-box kpi-card bg-maroon" data-kpi-group="system">
             <div class="inner">
                 <span class="kpi-label">Системных логов</span>
                 <h3 class="kpi-value">{{ stats.log_files_count }}</h3>
@@ -183,7 +200,7 @@
             </a>
         </div>
 
-        <div class="small-box kpi-card bg-indigo-custom">
+        <div class="small-box kpi-card bg-indigo-custom" data-kpi-group="system">
             <div class="inner">
                 <span class="kpi-label">Конфигурация</span>
                 <h3 class="kpi-value kpi-value-text">Настройки</h3>
@@ -398,10 +415,17 @@
                                     </div>
                                     <div class="model-tags-container">
                                         {% for model in app.models %}
-                                            <a href="{{ model.admin_url }}" class="model-tag" title="Перейти к {{ model.name }}">
-                                                <i class="{{ model.object_name|get_model_icon }}"></i>
-                                                <span>{{ model.name }}</span>
-                                            </a>
+                                            <div class="model-tag-pill">
+                                                <a href="{{ model.admin_url }}" class="model-tag" title="Перейти к {{ model.name }}">
+                                                    <i class="{{ model.object_name|get_model_icon }}"></i>
+                                                    <span>{{ model.name }}</span>
+                                                </a>
+                                                {% if model.add_url %}
+                                                    <a href="{{ model.add_url }}" class="model-tag-add" title="Добавить: {{ model.name }}">
+                                                        <i class="fas fa-plus"></i>
+                                                    </a>
+                                                {% endif %}
+                                            </div>
                                         {% endfor %}
                                     </div>
                                 </div>
@@ -428,13 +452,21 @@
     <div class="row g-3 mb-4">
         <div class="col-12">
             <div class="card dash-panel">
-                <div class="card-header dash-panel-header d-flex align-items-center justify-content-between gap-2">
+                <div class="card-header dash-panel-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <h3 class="card-title m-0 text-white d-flex align-items-center">
                         <i class="fas fa-history me-2 text-info"></i>Журнал последних действий
                     </h3>
-                    <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-sm btn-outline-light">
-                        Вся история <i class="fas fa-arrow-right ms-1"></i>
-                    </a>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="dash-seg-group dash-seg-sm" id="activityFilterGroup">
+                            <button type="button" class="dash-seg-btn is-active" data-act-filter="all">Все</button>
+                            <button type="button" class="dash-seg-btn" data-act-filter="add">Добавлено</button>
+                            <button type="button" class="dash-seg-btn" data-act-filter="change">Изменено</button>
+                            <button type="button" class="dash-seg-btn" data-act-filter="delete">Удалено</button>
+                        </div>
+                        <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-sm btn-outline-light">
+                            Вся история <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="activity-scroll">
@@ -448,7 +480,7 @@
                         {% else %}
                             <div class="activity-grid">
                                 {% for entry in admin_log %}
-                                    <div class="activity-card">
+                                    <div class="activity-card" data-act-type="{% if entry.is_addition %}add{% elif entry.is_change %}change{% elif entry.is_deletion %}delete{% else %}other{% endif %}">
                                         <div class="activity-icon {% if entry.is_addition %}bg-success{% elif entry.is_change %}bg-info{% elif entry.is_deletion %}bg-danger{% else %}bg-secondary{% endif %}">
                                             {% if entry.is_addition %}<i class="fas fa-plus"></i>{% endif %}
                                             {% if entry.is_change %}<i class="fas fa-pen"></i>{% endif %}
@@ -559,6 +591,52 @@
             searchInput.value = '';
             filterApps();
             searchInput.focus();
+        });
+
+        // Приветствие и живые часы
+        const greetingEl = document.getElementById('dashGreeting');
+        const clockEl = document.getElementById('dashClock');
+        function updateClock() {
+            const now = new Date();
+            const h = now.getHours();
+            if (greetingEl) {
+                greetingEl.textContent = h < 6 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+            }
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleString('ru-RU', {
+                    weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+                });
+            }
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // Фильтр групп KPI
+        const kpiBtns = document.querySelectorAll('#kpiFilterGroup [data-kpi-filter]');
+        const kpiCards = document.querySelectorAll('#kpiGrid .kpi-card');
+        kpiBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const group = btn.dataset.kpiFilter;
+                kpiBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+                kpiCards.forEach(card => {
+                    const visible = group === 'all' || card.dataset.kpiGroup === group;
+                    card.classList.toggle('d-none', !visible);
+                });
+            });
+        });
+
+        // Фильтр ленты активности
+        const actBtns = document.querySelectorAll('#activityFilterGroup [data-act-filter]');
+        const actCards = document.querySelectorAll('.activity-card[data-act-type]');
+        actBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.dataset.actFilter;
+                actBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+                actCards.forEach(card => {
+                    const visible = type === 'all' || card.dataset.actType === type;
+                    card.classList.toggle('d-none', !visible);
+                });
+            });
         });
     });
 </script>

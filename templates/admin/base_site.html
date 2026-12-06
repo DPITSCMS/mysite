@@ -1,0 +1,38 @@
+{% extends 'admin/base.html' %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block footer %}
+{{ block.super }}
+{% if not is_popup and user.is_authenticated %}
+<!-- Global Command Palette (Ctrl+K / Cmd+K) -->
+<div id="dpitCmdOverlay" class="dpit-cmd-overlay" hidden aria-hidden="true">
+    <div class="dpit-cmd-modal" role="dialog" aria-modal="true" aria-label="Командная палитра">
+        <div class="dpit-cmd-header">
+            <i class="fas fa-search dpit-cmd-search-icon"></i>
+            <input
+                type="text"
+                id="dpitCmdInput"
+                class="dpit-cmd-input"
+                placeholder="Перейти к разделу, модели или действию..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+            <kbd class="dpit-kbd">ESC</kbd>
+        </div>
+        <div id="dpitCmdResults" class="dpit-cmd-results" role="listbox"></div>
+        <div class="dpit-cmd-footer">
+            <span><kbd class="dpit-kbd">↑</kbd> <kbd class="dpit-kbd">↓</kbd> навигация</span>
+            <span><kbd class="dpit-kbd">Enter</kbd> открыть</span>
+            <span><kbd class="dpit-kbd">Ctrl</kbd>+<kbd class="dpit-kbd">S</kbd> сохранить форму</span>
+        </div>
+    </div>
+</div>
+<div id="dpitToast" class="dpit-toast" role="status" aria-live="polite"></div>
+{% endif %}
+{% endblock %}

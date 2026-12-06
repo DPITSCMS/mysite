@@ -720,3 +720,114 @@ a.activity-title:hover {
 .dash-site-banner {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(24, 27, 36, 0.85)) !important;
 }
+
+
+/* =========================================================
+   Bento Command Center Additions (Live Dot, Segmented Tabs, + Buttons)
+   ========================================================= */
+.dash-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    display: inline-block;
+    animation: dpitPulse 2.2s infinite;
+}
+
+@keyframes dpitPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+    50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.05); }
+}
+
+.dash-clock {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+/* Segmented Filter Controls */
+.dash-seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--dash-border);
+    border-radius: 12px;
+}
+
+.dash-seg-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.dash-seg-sm .dash-seg-btn {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.65rem;
+}
+
+.dash-seg-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dash-seg-btn.is-active {
+    background: var(--accent-indigo);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+/* Model Tag Pill with Quick "+" Action */
+.model-tag-pill {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.model-tag-pill:hover {
+    border-color: rgba(99, 102, 241, 0.45);
+    transform: translateY(-1px);
+}
+
+.model-tag-pill .model-tag {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+.model-tag-pill .model-tag:hover {
+    background: rgba(99, 102, 241, 0.16) !important;
+}
+
+.model-tag-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.52rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    font-size: 0.68rem;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.model-tag-add:hover {
+    background: #10b981;
+    color: #ffffff;
+}
