@@ -257,7 +257,12 @@ body {
 .card-header {
     background: transparent !important;
     border-bottom: 1px solid var(--glass-border) !important;
-    padding: 1.5rem !important;
+    padding: 1rem 1.25rem !important;
+}
+
+.card-header.d-flex::after {
+    display: none !important;
+    content: none !important;
 }
 
 .card-title {
@@ -307,10 +312,22 @@ body {
 
 /* Buttons */
 .btn {
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     font-weight: 600 !important;
-    padding: 0.6rem 1.5rem !important;
-    transition: all 0.3s !important;
+    padding: 0.5rem 1.1rem;
+    transition: all 0.25s ease !important;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.85rem !important;
+    font-size: 0.825rem !important;
+    border-radius: 8px !important;
+}
+
+.btn-xs {
+    padding: 0.2rem 0.55rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
 }
 
 .btn-primary {
@@ -344,15 +361,14 @@ body {
 #appsContainer .app-item-card {
     background: rgba(255, 255, 255, 0.03) !important;
     border-radius: 16px !important;
-    padding: 20px !important;
-    margin-bottom: 10px;
+    padding: 1.25rem !important;
+    margin: 0 !important;
     border: 1px solid var(--glass-border) !important;
 }
 
 #appsContainer .app-item-card:hover {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
     border-color: var(--p-accent) !important;
-    transform: scale(1.02);
 }
 
 /* Django Admin Specific Overrides */
@@ -435,16 +451,14 @@ body {
     display: none !important;
 }
 
-/* Animation for content loading */
-@keyframes slideUp {
+/* Animation for content loading (opacity-only to preserve position:sticky) */
+@keyframes fadeInAdmin {
     from {
         opacity: 0;
-        transform: translateY(16px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -452,7 +466,7 @@ body {
 .app-content,
 .content-header,
 .content {
-    animation: slideUp 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: fadeInAdmin 0.25s ease-out;
 }
 
 /* Custom adjustments for compact list view and change forms */
@@ -731,15 +745,14 @@ select:focus {
 }
 
 /* Improved Buttons */
-.btn,
 .submit-row input[type="submit"],
 .submit-row input[type="button"] {
-    padding: 0.75rem 1.5rem !important;
+    padding: 0.65rem 1.35rem !important;
     border-radius: 10px !important;
     letter-spacing: 0.02em;
-    font-size: 0.95rem !important;
+    font-size: 0.9rem !important;
     font-weight: 600 !important;
-    transition: all 0.3s ease !important;
+    transition: all 0.25s ease !important;
     border: none !important;
     cursor: pointer;
 }
@@ -848,12 +861,11 @@ form > div > .submit-row:first-of-type:not(:last-of-type) {
 }
 
 /* Make headers more prominent */
-.card-header,
 #changelist-filter h3,
 .fieldset h2,
 .module h2 {
-    font-size: 1.15rem !important;
-    letter-spacing: 0.03em;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.02em;
     color: var(--text-primary) !important;
     font-weight: 700 !important;
     margin-bottom: 1rem;
@@ -1218,12 +1230,19 @@ span.help {
 /* 5. Checkboxes & Radio Buttons */
 input[type="checkbox"],
 input[type="radio"] {
-    width: 18px !important;
-    height: 18px !important;
+    width: 17px !important;
+    height: 17px !important;
     accent-color: #6366f1 !important;
     cursor: pointer !important;
     vertical-align: middle !important;
-    margin-right: 8px !important;
+    margin-right: 6px;
+}
+
+.table td input[type="checkbox"],
+.table th input[type="checkbox"],
+#result_list td.action-checkbox input[type="checkbox"],
+#result_list th.action-checkbox-column input[type="checkbox"] {
+    margin: 0 !important;
 }
 
 /* 6. Select2 Dropdowns & Tags Formatting */
@@ -1505,4 +1524,4 @@ textarea.ck-source-editing-area__textarea {
     font-weight: bold !important;
     border-radius: 6px !important;
     padding: 4px 10px !important;
-}
+}

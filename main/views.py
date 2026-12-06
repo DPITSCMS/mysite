@@ -337,7 +337,22 @@ def admin_dashboard(request):
     top_portfolio = Portfolio.objects.order_by('-views')[:5]
 
     # 4. ОБЩИЕ ПОКАЗАТЕЛИ
-    total_revenue_services = ServiceOrder.objects.filter(status='completed').aggregate(total=Sum('estimated_budget'))['total'] or 0
+    from django.db.models.functions import Coalesce
+    from django.db.models import DecimalField, Value
+
+    total_revenue_services = (
+        ServiceOrder.objects.filter(status='completed').aggregate(
+            total=Sum(
+                Coalesce(
+                    'selected_plan__price',
+                    'service__price_fixed',
+                    Value(0),
+                    output_field=DecimalField(max_digits=12, decimal_places=2),
+                )
+            )
+        )['total']
+        or 0
+    )
     
     # Считаем сумму оплаченных заказов из корзины (сложнее из-за OrderItem)
     # Для простоты возьмём общее кол-во и статус

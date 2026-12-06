@@ -2,6 +2,7 @@
 {% load static news_extras admin_stats %}
 
 {% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
@@ -9,373 +10,355 @@
 {% endblock %}
 
 {% block content %}
-<div class="container-fluid">
+<div class="col-12 admin-dashboard">
     {% get_admin_stats as stats %}
-    
+
     <!-- Заголовок дашборда -->
-    <div class="row mb-3">
-        <div class="col-12">
-            <h2 class="m-0"><i class="fas fa-tachometer-alt mr-2"></i>Панель управления</h2>
-            <p class="text-muted">Обзор состояния системы и быстрый доступ к основным разделам</p>
+    <div class="dashboard-hero d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="dashboard-title mb-1">
+                <i class="fas fa-tachometer-alt me-2 text-accent"></i>Панель управления
+            </h2>
+            <p class="dashboard-subtitle mb-0">Обзор состояния системы и быстрый доступ к основным разделам</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-sm btn-dash-secondary">
+                <i class="fas fa-chart-line me-2"></i>Аналитика
+            </a>
+            <a href="/" target="_blank" rel="noopener" class="btn btn-sm btn-dash-primary">
+                <i class="fas fa-external-link-alt me-2"></i>Открыть сайт
+            </a>
         </div>
     </div>
 
-    <!-- Основная статистика контента -->
-    <div class="row g-3 mb-3">
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-info">
-                <div class="inner">
-                    <h3>{{ stats.news_count }}</h3>
-                    <p>Новостей</p>
-                    <small class="d-block mt-1"><i class="fas fa-eye mr-1"></i>{{ stats.total_news_views }} просмотров</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-newspaper"></i>
-                </div>
-                <a href="{% url 'admin:news_news_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+    <!-- Сетка KPI-статистики -->
+    <section class="kpi-grid mb-4" aria-label="Статистика системы">
+        <div class="small-box kpi-card bg-info">
+            <div class="inner">
+                <span class="kpi-label">Новостей</span>
+                <h3 class="kpi-value">{{ stats.news_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-eye me-1"></i>{{ stats.total_news_views }} просмотров</small>
             </div>
-        </div>
-        
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-success">
-                <div class="inner">
-                    <h3>{{ stats.portfolio_count }}</h3>
-                    <p>Проектов</p>
-                    <small class="d-block mt-1"><i class="fas fa-eye mr-1"></i>{{ stats.total_portfolio_views }} просмотров</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-images"></i>
-                </div>
-                <a href="{% url 'admin:portfolio_portfolio_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
-            </div>
-        </div>
-        
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-purple">
-                <div class="inner">
-                    <h3>{{ stats.services_count }}</h3>
-                    <p>Услуг</p>
-                    <small class="d-block mt-1"><i class="fas fa-shopping-cart mr-1"></i>{{ stats.service_orders_count }} заказов</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-concierge-bell"></i>
-                </div>
-                <a href="{% url 'admin:services_service_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
-            </div>
+            <div class="icon"><i class="fas fa-newspaper"></i></div>
+            <a href="{% url 'admin:news_news_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-warning">
-                <div class="inner">
-                    <h3>{{ stats.reviews_count }}</h3>
-                    <p>Отзывов</p>
-                    <small class="d-block mt-1">
-                        {% if stats.reviews_pending_count > 0 %}
-                            <i class="fas fa-exclamation-circle mr-1"></i>{{ stats.reviews_pending_count }} на модерации
-                        {% else %}
-                            <i class="fas fa-check-circle mr-1"></i>Все проверены
-                        {% endif %}
-                    </small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <a href="{% url 'admin:reviews_review_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-success">
+            <div class="inner">
+                <span class="kpi-label">Проектов</span>
+                <h3 class="kpi-value">{{ stats.portfolio_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-eye me-1"></i>{{ stats.total_portfolio_views }} просмотров</small>
             </div>
-        </div>
-    </div>
-
-    <!-- Вторая строка статистики -->
-    <div class="row g-3 mb-3">
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-primary">
-                <div class="inner">
-                    <h3>{{ stats.users_count }}</h3>
-                    <p>Пользователей</p>
-                    <small class="d-block mt-1"><i class="fas fa-user-shield mr-1"></i>Зарегистрировано</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <a href="{% url 'admin:accounts_user_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
-            </div>
+            <div class="icon"><i class="fas fa-images"></i></div>
+            <a href="{% url 'admin:portfolio_portfolio_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-danger">
-                <div class="inner">
-                    <h3>{{ stats.tickets_count }}</h3>
-                    <p>Тикетов</p>
-                    <small class="d-block mt-1">
-                        {% if stats.tickets_open_count > 0 %}
-                            <i class="fas fa-exclamation-triangle mr-1"></i>{{ stats.tickets_open_count }} открыто
-                        {% else %}
-                            <i class="fas fa-check-circle mr-1"></i>Все закрыты
-                        {% endif %}
-                    </small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-ticket-alt"></i>
-                </div>
-                <a href="{% url 'admin:tickets_ticket_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-purple">
+            <div class="inner">
+                <span class="kpi-label">Услуг</span>
+                <h3 class="kpi-value">{{ stats.services_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-shopping-cart me-1"></i>{{ stats.service_orders_count }} заказов</small>
             </div>
+            <div class="icon"><i class="fas fa-concierge-bell"></i></div>
+            <a href="{% url 'admin:services_service_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-secondary">
-                <div class="inner">
-                    <h3>{{ stats.pages_count }}</h3>
-                    <p>Страниц</p>
-                    <small class="d-block mt-1"><i class="fas fa-file-alt mr-1"></i>Статические страницы</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-file-alt"></i>
-                </div>
-                <a href="{% url 'admin:main_page_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-warning">
+            <div class="inner">
+                <span class="kpi-label">Отзывов</span>
+                <h3 class="kpi-value">{{ stats.reviews_count }}</h3>
+                <small class="kpi-meta {% if stats.reviews_pending_count > 0 %}is-alert{% endif %}">
+                    {% if stats.reviews_pending_count > 0 %}
+                        <i class="fas fa-exclamation-circle me-1"></i>{{ stats.reviews_pending_count }} на модерации
+                    {% else %}
+                        <i class="fas fa-check-circle me-1"></i>Все проверены
+                    {% endif %}
+                </small>
             </div>
+            <div class="icon"><i class="fas fa-star"></i></div>
+            <a href="{% url 'admin:reviews_review_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-dark">
-                <div class="inner">
-                    <h3>{{ stats.news_categories_count }}</h3>
-                    <p>Категорий</p>
-                    <small class="d-block mt-1"><i class="fas fa-folder mr-1"></i>Новости и портфолио</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-folder-open"></i>
-                </div>
-                <a href="{% url 'admin:news_newscategory_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-primary">
+            <div class="inner">
+                <span class="kpi-label">Пользователей</span>
+                <h3 class="kpi-value">{{ stats.users_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-user-shield me-1"></i>Зарегистрировано</small>
             </div>
-        </div>
-    </div>
-
-    <!-- Третья строка статистики -->
-    <div class="row g-3 mb-3">
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-lightblue">
-                <div class="inner">
-                    <h3>{{ stats.kb_articles_count }}</h3>
-                    <p>Статей базы знаний</p>
-                    <small class="d-block mt-1"><i class="fas fa-book mr-1"></i>Всего статей</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-book"></i>
-                </div>
-                <a href="{% url 'admin:knowledge_base_article_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
-            </div>
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <a href="{% url 'admin:accounts_user_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-olive">
-                <div class="inner">
-                    <h3>{{ stats.cart_orders_count }}</h3>
-                    <p>Заказов в корзине</p>
-                    <small class="d-block mt-1">
-                        {% if stats.cart_orders_new_count > 0 %}
-                            <i class="fas fa-exclamation-circle mr-1"></i>{{ stats.cart_orders_new_count }} новых
-                        {% else %}
-                            <i class="fas fa-check-circle mr-1"></i>Все обработаны
-                        {% endif %}
-                    </small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-shopping-basket"></i>
-                </div>
-                <a href="{% url 'admin:cart_order_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-danger">
+            <div class="inner">
+                <span class="kpi-label">Тикетов</span>
+                <h3 class="kpi-value">{{ stats.tickets_count }}</h3>
+                <small class="kpi-meta {% if stats.tickets_open_count > 0 %}is-alert{% endif %}">
+                    {% if stats.tickets_open_count > 0 %}
+                        <i class="fas fa-exclamation-triangle me-1"></i>{{ stats.tickets_open_count }} открыто
+                    {% else %}
+                        <i class="fas fa-check-circle me-1"></i>Все закрыты
+                    {% endif %}
+                </small>
             </div>
+            <div class="icon"><i class="fas fa-ticket-alt"></i></div>
+            <a href="{% url 'admin:tickets_ticket_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box bg-maroon">
-                <div class="inner">
-                    <h3>{{ stats.log_files_count }}</h3>
-                    <p>Системных логов</p>
-                    <small class="d-block mt-1"><i class="fas fa-file-alt mr-1"></i>Файлы журналов</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-file-alt"></i>
-                </div>
-                <a href="{% url 'admin:logfiles_logfile_changelist' %}" class="small-box-footer">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-secondary">
+            <div class="inner">
+                <span class="kpi-label">Страниц</span>
+                <h3 class="kpi-value">{{ stats.pages_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-file-alt me-1"></i>Статические страницы</small>
             </div>
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <a href="{% url 'admin:main_page_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="small-box" style="background-color: #605ca8; color: #fff;">
-                <div class="inner">
-                    <h3>Настройки</h3>
-                    <p>Конфигурация сайта</p>
-                    <small class="d-block mt-1"><i class="fas fa-cogs mr-1"></i>Глобальные параметры</small>
-                </div>
-                <div class="icon">
-                    <i class="fas fa-cogs"></i>
-                </div>
-                <a href="{% url 'admin:main_sitesettings_changelist' %}" class="small-box-footer" style="color: rgba(255, 255, 255, 0.8);">
-                    Управление <i class="fas fa-arrow-circle-right"></i>
-                </a>
+        <div class="small-box kpi-card bg-dark">
+            <div class="inner">
+                <span class="kpi-label">Категорий</span>
+                <h3 class="kpi-value">{{ stats.news_categories_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-folder me-1"></i>Новости и портфолио</small>
             </div>
+            <div class="icon"><i class="fas fa-folder-open"></i></div>
+            <a href="{% url 'admin:news_newscategory_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
         </div>
-    </div>
 
-    <!-- Быстрые действия и информация -->
-    <div class="row g-3 mt-1">
+        <div class="small-box kpi-card bg-lightblue">
+            <div class="inner">
+                <span class="kpi-label">База знаний</span>
+                <h3 class="kpi-value">{{ stats.kb_articles_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-book me-1"></i>Всего статей</small>
+            </div>
+            <div class="icon"><i class="fas fa-book"></i></div>
+            <a href="{% url 'admin:knowledge_base_article_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="small-box kpi-card bg-olive">
+            <div class="inner">
+                <span class="kpi-label">Заказов в корзине</span>
+                <h3 class="kpi-value">{{ stats.cart_orders_count }}</h3>
+                <small class="kpi-meta {% if stats.cart_orders_new_count > 0 %}is-alert{% endif %}">
+                    {% if stats.cart_orders_new_count > 0 %}
+                        <i class="fas fa-exclamation-circle me-1"></i>{{ stats.cart_orders_new_count }} новых
+                    {% else %}
+                        <i class="fas fa-check-circle me-1"></i>Все обработаны
+                    {% endif %}
+                </small>
+            </div>
+            <div class="icon"><i class="fas fa-shopping-basket"></i></div>
+            <a href="{% url 'admin:cart_order_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="small-box kpi-card bg-maroon">
+            <div class="inner">
+                <span class="kpi-label">Системных логов</span>
+                <h3 class="kpi-value">{{ stats.log_files_count }}</h3>
+                <small class="kpi-meta"><i class="fas fa-file-alt me-1"></i>Файлы журналов</small>
+            </div>
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <a href="{% url 'admin:logfiles_logfile_changelist' %}" class="small-box-footer">
+                <span>Управление</span><i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="small-box kpi-card bg-indigo-custom">
+            <div class="inner">
+                <span class="kpi-label">Конфигурация</span>
+                <h3 class="kpi-value kpi-value-text">Настройки</h3>
+                <small class="kpi-meta"><i class="fas fa-cogs me-1"></i>Глобальные параметры</small>
+            </div>
+            <div class="icon"><i class="fas fa-cogs"></i></div>
+            <a href="{% url 'admin:main_sitesettings_changelist' %}" class="small-box-footer">
+                <span>Открыть</span><i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Быстрые действия, задачи и системная информация -->
+    <div class="row g-3 mb-4 align-items-stretch">
         <!-- Быстрые действия -->
-        <div class="col-lg-4 col-md-6">
-            <div class="card card-outline card-success shadow-sm" style="transition: transform .2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                <div class="card-header">
-                    <h3 class="card-title text-success"><i class="fas fa-bolt mr-2"></i>Быстрые действия</h3>
+        <div class="col-xl-4 col-md-6">
+            <div class="card dash-panel dash-panel-success h-100 d-flex flex-column">
+                <div class="card-header dash-panel-header">
+                    <h3 class="card-title text-success m-0">
+                        <i class="fas fa-bolt me-2"></i>Быстрые действия
+                    </h3>
                 </div>
-                <div class="card-body p-0">
-                    <div class="list-group list-group-flush">
-                        <a href="{% url 'admin:news_news_add' %}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
-                            <i class="fas fa-plus-circle text-info mr-3 fa-lg"></i>
-                            <div>
+                <div class="card-body p-0 flex-grow-1">
+                    <div class="list-group list-group-flush dash-quick-list">
+                        <a href="{% url 'admin:news_news_add' %}" class="list-group-item list-group-item-action dash-quick-item">
+                            <span class="dash-icon-box icon-info"><i class="fas fa-plus"></i></span>
+                            <div class="dash-quick-text">
                                 <strong>Добавить новость</strong>
-                                <small class="d-block text-muted">Создать новую публикацию</small>
+                                <small>Создать новую публикацию</small>
                             </div>
+                            <i class="fas fa-chevron-right dash-quick-arrow"></i>
                         </a>
-                        <a href="{% url 'admin:portfolio_portfolio_add' %}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
-                            <i class="fas fa-plus-circle text-success mr-3 fa-lg"></i>
-                            <div>
+                        <a href="{% url 'admin:portfolio_portfolio_add' %}" class="list-group-item list-group-item-action dash-quick-item">
+                            <span class="dash-icon-box icon-success"><i class="fas fa-plus"></i></span>
+                            <div class="dash-quick-text">
                                 <strong>Новый проект</strong>
-                                <small class="d-block text-muted">Добавить в портфолио</small>
+                                <small>Добавить работу в портфолио</small>
                             </div>
+                            <i class="fas fa-chevron-right dash-quick-arrow"></i>
                         </a>
-                        <a href="{% url 'admin:services_service_add' %}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
-                            <i class="fas fa-plus-circle text-purple mr-3 fa-lg"></i>
-                            <div>
+                        <a href="{% url 'admin:services_service_add' %}" class="list-group-item list-group-item-action dash-quick-item">
+                            <span class="dash-icon-box icon-purple"><i class="fas fa-plus"></i></span>
+                            <div class="dash-quick-text">
                                 <strong>Новая услуга</strong>
-                                <small class="d-block text-muted">Добавить услугу</small>
+                                <small>Добавить позицию в каталог</small>
                             </div>
+                            <i class="fas fa-chevron-right dash-quick-arrow"></i>
                         </a>
-                        <a href="{% url 'admin:main_page_add' %}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
-                            <i class="fas fa-plus-circle text-primary mr-3 fa-lg"></i>
-                            <div>
+                        <a href="{% url 'admin:main_page_add' %}" class="list-group-item list-group-item-action dash-quick-item">
+                            <span class="dash-icon-box icon-primary"><i class="fas fa-plus"></i></span>
+                            <div class="dash-quick-text">
                                 <strong>Новая страница</strong>
-                                <small class="d-block text-muted">Создать статическую страницу</small>
+                                <small>Создать статическую страницу</small>
                             </div>
+                            <i class="fas fa-chevron-right dash-quick-arrow"></i>
                         </a>
-                        <a href="{% url 'admin:knowledge_base_article_add' %}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
-                            <i class="fas fa-plus-circle text-warning mr-3 fa-lg"></i>
-                            <div>
+                        <a href="{% url 'admin:knowledge_base_article_add' %}" class="list-group-item list-group-item-action dash-quick-item">
+                            <span class="dash-icon-box icon-warning"><i class="fas fa-plus"></i></span>
+                            <div class="dash-quick-text">
                                 <strong>Новая статья</strong>
-                                <small class="d-block text-muted">Добавить в базу знаний</small>
+                                <small>Добавить материал в базу знаний</small>
                             </div>
+                            <i class="fas fa-chevron-right dash-quick-arrow"></i>
                         </a>
                     </div>
                 </div>
-                <div class="card-footer text-center">
-                    <a href="{% url 'admin:main_sitesettings_changelist' %}" class="text-muted small">
-                        <i class="fas fa-cogs mr-1"></i>Настройки сайта
+                <div class="card-footer dash-panel-footer text-center">
+                    <a href="{% url 'admin:main_sitesettings_changelist' %}" class="dash-footer-link">
+                        <i class="fas fa-cogs me-2"></i>Настройки сайта
                     </a>
                 </div>
             </div>
         </div>
 
         <!-- Требуют внимания -->
-        <div class="col-lg-4 col-md-6">
-            <div class="card card-outline card-warning shadow-sm" style="transition: transform .2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                <div class="card-header">
-                    <h3 class="card-title text-warning"><i class="fas fa-exclamation-triangle mr-2"></i>Требуют внимания</h3>
+        <div class="col-xl-4 col-md-6">
+            <div class="card dash-panel dash-panel-warning h-100 d-flex flex-column">
+                <div class="card-header dash-panel-header">
+                    <h3 class="card-title text-warning m-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Требуют внимания
+                    </h3>
                 </div>
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                        <div>
-                            <i class="fas fa-star text-warning mr-2"></i>
-                            <strong>Новые отзывы</strong>
-                        </div>
-                        <span class="badge bg-warning text-dark rounded-pill">{{ stats.reviews_pending_count }}</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                        <div>
-                            <i class="fas fa-ticket-alt text-danger me-2"></i>
-                            <strong>Открытые тикеты</strong>
-                        </div>
-                        <span class="badge bg-danger rounded-pill">{{ stats.tickets_open_count }}</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                        <div>
-                            <i class="fas fa-shopping-cart text-purple me-2"></i>
-                            <strong>Новые заявки услуг</strong>
-                        </div>
-                        <span class="badge bg-purple rounded-pill">{{ stats.service_orders_new_count }}</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                        <div>
-                            <i class="fas fa-shopping-basket text-success me-2"></i>
-                            <strong>Новые заказы в корзине</strong>
-                        </div>
-                        <span class="badge bg-success rounded-pill">{{ stats.cart_orders_new_count }}</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <i class="fas fa-users text-primary me-2"></i>
-                            <strong>Всего пользователей</strong>
-                        </div>
-                        <span class="badge bg-primary rounded-pill">{{ stats.users_count }}</span>
+                <div class="card-body p-0 flex-grow-1">
+                    <div class="list-group list-group-flush dash-attention-list">
+                        <a href="{% url 'admin:reviews_review_changelist' %}?status__exact=pending" class="list-group-item list-group-item-action dash-attention-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dash-icon-box icon-warning"><i class="fas fa-star"></i></span>
+                                <strong>Новые отзывы</strong>
+                            </div>
+                            <span class="badge rounded-pill {% if stats.reviews_pending_count > 0 %}bg-warning text-dark{% else %}dash-badge-muted{% endif %}">{{ stats.reviews_pending_count }}</span>
+                        </a>
+                        <a href="{% url 'admin:tickets_ticket_changelist' %}" class="list-group-item list-group-item-action dash-attention-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dash-icon-box icon-danger"><i class="fas fa-ticket-alt"></i></span>
+                                <strong>Открытые тикеты</strong>
+                            </div>
+                            <span class="badge rounded-pill {% if stats.tickets_open_count > 0 %}bg-danger{% else %}dash-badge-muted{% endif %}">{{ stats.tickets_open_count }}</span>
+                        </a>
+                        <a href="{% url 'admin:services_serviceorder_changelist' %}" class="list-group-item list-group-item-action dash-attention-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dash-icon-box icon-purple"><i class="fas fa-shopping-cart"></i></span>
+                                <strong>Новые заявки услуг</strong>
+                            </div>
+                            <span class="badge rounded-pill {% if stats.service_orders_new_count > 0 %}bg-purple{% else %}dash-badge-muted{% endif %}">{{ stats.service_orders_new_count }}</span>
+                        </a>
+                        <a href="{% url 'admin:cart_order_changelist' %}" class="list-group-item list-group-item-action dash-attention-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dash-icon-box icon-success"><i class="fas fa-shopping-basket"></i></span>
+                                <strong>Новые заказы в корзине</strong>
+                            </div>
+                            <span class="badge rounded-pill {% if stats.cart_orders_new_count > 0 %}bg-success{% else %}dash-badge-muted{% endif %}">{{ stats.cart_orders_new_count }}</span>
+                        </a>
+                        <a href="{% url 'admin:accounts_user_changelist' %}" class="list-group-item list-group-item-action dash-attention-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dash-icon-box icon-primary"><i class="fas fa-users"></i></span>
+                                <strong>Всего пользователей</strong>
+                            </div>
+                            <span class="badge rounded-pill bg-primary">{{ stats.users_count }}</span>
+                        </a>
                     </div>
                 </div>
-                <div class="card-footer text-center">
-                    <a href="{% url 'admin:reviews_review_changelist' %}?status=pending" class="btn btn-sm btn-warning">
-                        <i class="fas fa-tasks mr-1"></i>Перейти к задачам
+                <div class="card-footer dash-panel-footer text-center">
+                    <a href="{% url 'admin:reviews_review_changelist' %}?status__exact=pending" class="btn btn-sm btn-warning">
+                        <i class="fas fa-tasks me-2"></i>Перейти к задачам
                     </a>
                 </div>
             </div>
         </div>
 
         <!-- Системная информация -->
-        <div class="col-lg-4 col-md-12">
-            <div class="card card-outline card-info shadow-sm" style="transition: transform .2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                <div class="card-header">
-                    <h3 class="card-title text-info"><i class="fas fa-info-circle mr-2"></i>Системная информация</h3>
+        <div class="col-xl-4 col-md-12">
+            <div class="card dash-panel dash-panel-info h-100 d-flex flex-column">
+                <div class="card-header dash-panel-header">
+                    <h3 class="card-title text-info m-0">
+                        <i class="fas fa-info-circle me-2"></i>Системная информация
+                    </h3>
                 </div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Статус системы:</span>
+                <div class="card-body flex-grow-1 d-flex flex-column justify-content-between">
+                    <div class="dash-metrics-list">
+                        <div class="dash-metric-row">
+                            <span class="text-muted">Статус системы</span>
                             <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Активна</span>
                         </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Всего просмотров:</span>
-                            <strong>{{ stats.total_news_views|add:stats.total_portfolio_views }}</strong>
+                        <div class="dash-metric-row">
+                            <span class="text-muted">Всего просмотров</span>
+                            <strong class="text-white">{{ stats.total_news_views|add:stats.total_portfolio_views }}</strong>
                         </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Всего контента:</span>
-                            <strong>{{ stats.news_count|add:stats.portfolio_count }}</strong>
+                        <div class="dash-metric-row">
+                            <span class="text-muted">Публикаций и проектов</span>
+                            <strong class="text-white">{{ stats.news_count|add:stats.portfolio_count }}</strong>
+                        </div>
+                        <div class="dash-metric-row">
+                            <span class="text-muted">Статей в базе знаний</span>
+                            <strong class="text-white">{{ stats.kb_articles_count }}</strong>
                         </div>
                     </div>
-                    <hr>
-                    <div class="small text-muted">
-                        <p class="mb-2"><i class="fas fa-database mr-2"></i>База данных работает нормально</p>
-                        <p class="mb-2"><i class="fas fa-shield-alt mr-2"></i>Безопасность в норме</p>
-                        <p class="mb-0"><i class="fas fa-clock mr-2"></i>Последнее обновление: сегодня</p>
+
+                    <div class="dash-health-list mt-3 pt-3">
+                        <div class="dash-health-item">
+                            <i class="fas fa-database text-success me-2"></i>База данных работает нормально
+                        </div>
+                        <div class="dash-health-item">
+                            <i class="fas fa-shield-alt text-info me-2"></i>Защита и сессии активны
+                        </div>
+                        <div class="dash-health-item">
+                            <i class="fas fa-clock text-primary me-2"></i>Статистика обновляется каждую минуту
+                        </div>
                     </div>
                 </div>
-                <div class="card-footer text-center">
+                <div class="card-footer dash-panel-footer d-flex justify-content-center gap-2">
                     <a href="{% url 'admin:logfiles_logfile_changelist' %}" class="btn btn-sm btn-info">
-                        <i class="fas fa-file-alt mr-1"></i>Системные логи
+                        <i class="fas fa-file-alt me-1"></i>Логи
+                    </a>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-sm btn-outline-info">
+                        <i class="fas fa-chart-line me-1"></i>Аналитика
                     </a>
                 </div>
             </div>
@@ -383,99 +366,117 @@
     </div>
 
     <!-- Панель управления разделами -->
-    <div class="row mt-4">
-        <div class="col-lg-12 px-3 px-md-4">
-            <div class="card app-category-card shadow-lg">
-                <div class="app-category-header p-3 p-md-4 d-flex align-items-center justify-content-between">
-                    <h3 class="card-title m-0 text-white"><i class="fas fa-th-large mr-3 text-primary"></i>Управление разделами сайта</h3>
-                    <div class="search-container ml-3">
-                        {# <i class="fas fa-search search-icon"></i> #}
-                        <input type="text" id="appSearch" class="form-control search-input" placeholder="Поиск по разделам или моделям...">
-                    </div>
-                    <div class="card-tools d-none d-md-block">
-                        <span class="badge rounded-pill bg-primary px-3 py-2" id="appCount">{{ app_list|length }} разделов всего</span>
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <div class="card dash-panel app-category-card">
+                <div class="card-header app-category-header d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <h3 class="card-title m-0 text-white d-flex align-items-center">
+                        <i class="fas fa-th-large me-2 text-accent"></i>Управление разделами сайта
+                    </h3>
+                    <div class="d-flex align-items-center gap-3 flex-wrap ms-auto app-header-controls">
+                        <div class="search-container position-relative">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="appSearch" class="form-control search-input" placeholder="Поиск по разделам или моделям..." autocomplete="off">
+                            <button type="button" id="appSearchClear" class="search-clear-btn d-none" aria-label="Очистить поиск">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <span class="badge rounded-pill bg-primary px-3 py-2" id="appCount">{{ app_list|length }} разделов</span>
                     </div>
                 </div>
                 <div class="card-body p-0">
                     <div class="app-grid" id="appsContainer">
                         {% for app in app_list %}
                             <div class="app-item-card" data-app-name="{{ app.name|lower }}" data-models="{% for model in app.models %}{{ model.name|lower }} {% endfor %}">
-                                <div>
+                                <div class="app-item-top">
                                     <div class="app-item-title">
-                                        <i class="{{ app.app_label|get_app_icon }}"></i>
-                                        <span>{{ app.name }}</span>
+                                        <span class="app-item-icon"><i class="{{ app.app_label|get_app_icon }}"></i></span>
+                                        <div class="app-item-heading">
+                                            <span class="app-item-name">{{ app.name }}</span>
+                                            <small class="app-item-count">{{ app.models|length }} мод.</small>
+                                        </div>
                                     </div>
                                     <div class="model-tags-container">
                                         {% for model in app.models %}
                                             <a href="{{ model.admin_url }}" class="model-tag" title="Перейти к {{ model.name }}">
                                                 <i class="{{ model.object_name|get_model_icon }}"></i>
-                                                {{ model.name }}
+                                                <span>{{ model.name }}</span>
                                             </a>
                                         {% endfor %}
                                     </div>
                                 </div>
                                 <div class="app-actions">
-                                    <a href="{{ app.app_url }}" class="btn btn-sm btn-outline-info rounded-pill px-3" title="Открыть весь раздел {{ app.name }}">
-                                        Раздел <i class="fas fa-external-link-alt ms-1" style="font-size: 0.7rem;"></i>
+                                    <a href="{{ app.app_url }}" class="btn btn-sm btn-outline-info w-100" title="Открыть весь раздел {{ app.name }}">
+                                        Открыть раздел <i class="fas fa-arrow-right ms-1"></i>
                                     </a>
                                 </div>
                             </div>
                         {% endfor %}
                     </div>
-                    
+
                     <div id="noResults" class="text-center py-5 d-none">
                         <i class="fas fa-search-minus fa-3x text-muted mb-3"></i>
-                        <h5 class="text-muted">Ничего не найдено</h5>
-                        <p class="small text-muted">Попробуйте изменить поисковый запрос</p>
+                        <h5 class="text-white mb-1">Ничего не найдено</h5>
+                        <p class="small text-muted mb-0">Попробуйте изменить или очистить поисковый запрос</p>
                     </div>
-                </div>
-                <div class="card-footer py-2 text-center bg-transparent border-0">
-                    <small class="text-muted opacity-50">
-                        <i class="fas fa-magic mr-1"></i> Динамическая фильтрация разделов системы
-                    </small>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row mt-4">
-        <!-- История активности -->
-        <div class="col-lg-12">
-            <div class="card card-dark card-outline shadow-sm">
-                <div class="card-header d-flex align-items-center justify-content-between">
-                    <h3 class="card-title"><i class="fas fa-history me-2 text-info"></i>Журнал последних действий</h3>
-                    <div class="card-tools">
-                        <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-sm btn-outline-light">Вся история</a>
-                    </div>
+    <!-- Журнал последних действий -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <div class="card dash-panel">
+                <div class="card-header dash-panel-header d-flex align-items-center justify-content-between gap-2">
+                    <h3 class="card-title m-0 text-white d-flex align-items-center">
+                        <i class="fas fa-history me-2 text-info"></i>Журнал последних действий
+                    </h3>
+                    <a href="{% url 'admin:admin_logentry_changelist' %}" class="btn btn-sm btn-outline-light">
+                        Вся история <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
                 </div>
-                <div class="card-body p-0">
-                    <div class="timeline-inverse p-3" style="max-height: 400px; overflow-y: auto;">
+                <div class="card-body">
+                    <div class="activity-scroll">
                         {% load log %}
-                        {% get_admin_log 20 as admin_log for_user user %}
+                        {% get_admin_log 18 as admin_log for_user user %}
                         {% if not admin_log %}
                             <div class="text-center py-5">
                                 <i class="fas fa-ghost fa-3x text-muted mb-3"></i>
-                                <p class="text-muted">История действий пуста</p>
+                                <p class="text-muted mb-0">История действий пуста</p>
                             </div>
                         {% else %}
-                            <div class="row">
-                            {% for entry in admin_log %}
-                                <div class="col-md-4 mb-2">
-                                    <div class="timeline-item shadow-none px-3 position-relative" style="margin-left: 30px; border-radius: 8px; background: rgba(255,255,255,0.02) !important;">
-                                        {% if entry.is_addition %}<i class="fas fa-plus timeline-icon bg-success"></i>{% endif %}
-                                        {% if entry.is_change %}<i class="fas fa-edit timeline-icon bg-info"></i>{% endif %}
-                                        {% if entry.is_deletion %}<i class="fas fa-trash timeline-icon bg-danger"></i>{% endif %}
-                                        
-                                        <div class="d-flex justify-content-between align-items-start">
-                                            <span class="time text-muted small"><i class="far fa-clock mr-1"></i>{{ entry.action_time|date:"d.m H:i" }}</span>
-                                            <span class="badge badge-dark-light" style="font-size: 0.65rem;">{{ entry.content_type|truncatechars:15 }}</span>
+                            <div class="activity-grid">
+                                {% for entry in admin_log %}
+                                    <div class="activity-card">
+                                        <div class="activity-icon {% if entry.is_addition %}bg-success{% elif entry.is_change %}bg-info{% elif entry.is_deletion %}bg-danger{% else %}bg-secondary{% endif %}">
+                                            {% if entry.is_addition %}<i class="fas fa-plus"></i>{% endif %}
+                                            {% if entry.is_change %}<i class="fas fa-pen"></i>{% endif %}
+                                            {% if entry.is_deletion %}<i class="fas fa-trash"></i>{% endif %}
                                         </div>
-                                        <h6 class="mt-1 mb-0 fw-bold text-white text-truncate" title="{{ entry.object_repr }}">
-                                            {{ entry.object_repr }}
-                                        </h6>
+                                        <div class="activity-body">
+                                            <div class="activity-meta">
+                                                <span class="activity-time"><i class="far fa-clock me-1"></i>{{ entry.action_time|date:"d.m H:i" }}</span>
+                                                {% if entry.content_type %}
+                                                    <span class="badge badge-dark-light">{{ entry.content_type|truncatechars:18 }}</span>
+                                                {% endif %}
+                                            </div>
+                                            {% if not entry.is_deletion and entry.get_admin_url %}
+                                                <a href="{{ entry.get_admin_url }}" class="activity-title text-truncate" title="{{ entry.object_repr }}">
+                                                    {{ entry.object_repr }}
+                                                </a>
+                                            {% else %}
+                                                <div class="activity-title text-truncate" title="{{ entry.object_repr }}">
+                                                    {{ entry.object_repr }}
+                                                </div>
+                                            {% endif %}
+                                            <div class="activity-action-label">
+                                                {% if entry.is_addition %}Добавлено{% elif entry.is_change %}Изменено{% elif entry.is_deletion %}Удалено{% endif %}
+                                                {% if entry.user %} · {{ entry.user }}{% endif %}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            {% endfor %}
+                                {% endfor %}
                             </div>
                         {% endif %}
                     </div>
@@ -484,64 +485,81 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.getElementById('appSearch');
-            const appsContainer = document.getElementById('appsContainer');
-            const noResults = document.getElementById('noResults');
-            const appCountBadge = document.getElementById('appCount');
-            const appItems = document.querySelectorAll('.app-item-card');
-
-            searchInput.addEventListener('input', function(e) {
-                const term = e.target.value.toLowerCase().trim();
-                let visibleCount = 0;
-
-                appItems.forEach(item => {
-                    const appName = item.dataset.appName;
-                    const models = item.dataset.models;
-                    
-                    if (appName.includes(term) || models.includes(term)) {
-                        item.classList.remove('d-none');
-                        item.classList.add('d-flex');
-                        visibleCount++;
-                    } else {
-                        item.classList.remove('d-flex');
-                        item.classList.add('d-none');
-                    }
-                });
-
-                if (visibleCount === 0) {
-                    appsContainer.classList.add('d-none');
-                    noResults.classList.remove('d-none');
-                } else {
-                    appsContainer.classList.remove('d-none');
-                    noResults.classList.add('d-none');
-                }
-
-                appCountBadge.textContent = visibleCount + ' найдено';
-                if (term === '') {
-                    appCountBadge.textContent = appItems.length + ' разделов всего';
-                }
-            });
-        });
-    </script>
-
-    <!-- Ссылка на сайт -->
-    <div class="row mt-3 mb-4">
+    <!-- Ссылка на публичную версию сайта -->
+    <div class="row g-3 mb-2">
         <div class="col-12">
-            <div class="card shadow-sm" style="background-color: var(--p-card); border: 1px solid var(--glass-border);">
-                <div class="card-body d-flex align-items-center justify-content-between p-3">
-                    <div>
-                        <h5 class="mb-1 text-white" style="font-size: 1rem;"><i class="fas fa-globe text-info me-2"></i>Быстрый доступ</h5>
-                        <p class="mb-0 text-muted small">Перейдите на главную страницу сайта для просмотра публичной версии</p>
+            <div class="card dash-panel dash-site-banner">
+                <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 py-3 px-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="dash-icon-box icon-info"><i class="fas fa-globe"></i></span>
+                        <div>
+                            <h5 class="mb-0 text-white" style="font-size: 1rem;">Быстрый доступ к сайту</h5>
+                            <p class="mb-0 text-muted small">Откройте публичную часть сайта в новой вкладке для проверки изменений</p>
+                        </div>
                     </div>
-                    <a href="/" target="_blank" class="btn btn-outline-info btn-sm px-3">
-                        <i class="fas fa-external-link-alt me-1"></i>Открыть сайт
-                    </a>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-sm btn-outline-light">
+                            <i class="fas fa-chart-pie me-1"></i>Аналитика
+                        </a>
+                        <a href="/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-external-link-alt me-1"></i>Открыть сайт
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('appSearch');
+        const clearBtn = document.getElementById('appSearchClear');
+        const appsContainer = document.getElementById('appsContainer');
+        const noResults = document.getElementById('noResults');
+        const appCountBadge = document.getElementById('appCount');
+        const appItems = document.querySelectorAll('.app-item-card');
+
+        if (!searchInput || !appsContainer) return;
+
+        function filterApps() {
+            const term = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            clearBtn.classList.toggle('d-none', term === '');
+
+            appItems.forEach(item => {
+                const appName = item.dataset.appName || '';
+                const models = item.dataset.models || '';
+
+                if (term === '' || appName.includes(term) || models.includes(term)) {
+                    item.classList.remove('d-none');
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+
+            appsContainer.classList.toggle('d-none', visibleCount === 0);
+            noResults.classList.toggle('d-none', visibleCount !== 0);
+
+            appCountBadge.textContent = term === ''
+                ? appItems.length + ' разделов'
+                : visibleCount + ' найдено';
+        }
+
+        searchInput.addEventListener('input', filterApps);
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && searchInput.value !== '') {
+                searchInput.value = '';
+                filterApps();
+            }
+        });
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            filterApps();
+            searchInput.focus();
+        });
+    });
+</script>
 {% endblock %}
