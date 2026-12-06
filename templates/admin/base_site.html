@@ -7,10 +7,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {% endblock %}
 
-{% block footer %}
+{% block extrajs %}
 {{ block.super }}
 {% if not is_popup and user.is_authenticated %}
-<!-- Global Command Palette (Ctrl+K / Cmd+K) -->
+<!-- Global Command Palette (Ctrl+K / Cmd+K) — placed outside .app-wrapper CSS Grid -->
 <div id="dpitCmdOverlay" class="dpit-cmd-overlay" hidden aria-hidden="true">
     <div class="dpit-cmd-modal" role="dialog" aria-modal="true" aria-label="Командная палитра">
         <div class="dpit-cmd-header">

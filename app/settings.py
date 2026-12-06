@@ -354,7 +354,7 @@ JAZZMIN_SETTINGS = {
     "menu_open_first_child": True,  # Открывать первый пункт меню
     "welcome_sign": "Добро пожаловать в админ-панель DPIT-CMS",  # Приветственное сообщение
     "copyright": "DPIT-CMS",  # Копирайт
-    "show_ui_builder": True,  # Показывать UI builder
+    "show_ui_builder": False,  # Отключён: несовместим с CSS Grid AdminLTE 4
     "changeform_format": "horizontal_tabs",  # Формат изменения формы
     "changeform_format_overrides": {
         "auth.user": "collapsible",  # Формат изменения формы для пользователя
