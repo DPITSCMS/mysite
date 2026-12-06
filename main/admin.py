@@ -59,88 +59,81 @@ class LogEntryAdmin(admin.ModelAdmin):
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
-    list_display = ["site_title", "is_active"]
+    list_display = ["site_title", "is_active", "vk_img_preview", "telegram_img_preview"]
     list_editable = ["is_active"]
 
     def get_fieldsets(self, request, obj=None):
         return (
             (
                 "Основная информация",
-                {"fields": ("site_title", 
-                            "site_slogan", 
-                            "site_description", 
-                            "site_domain", 
-                            "is_active")
+                {
+                    "fields": (
+                        "site_title",
+                        "site_slogan",
+                        "site_description",
+                        "site_domain",
+                        "is_active",
+                    )
                 },
             ),
             (
-                "SEO настройки", 
-                {"fields": ("meta_title", 
-                            "meta_keywords", 
-                            "meta_description")
-                }
+                "SEO настройки",
+                {
+                    "fields": (
+                        "meta_title",
+                        "meta_keywords",
+                        "meta_description",
+                    )
+                },
             ),
             (
-                "Контент и медиа", 
-                {"fields": ("content", 
-                            "fon_haeders", 
-                            "logo", 
-                            "favicon")
-                }
+                "Контент и медиа",
+                {
+                    "fields": (
+                        "content",
+                        "logo",
+                        "favicon",
+                        "fon_haeders",
+                    )
+                },
             ),
             (
-                "Соц-сети: VK", 
-                {"fields": ("site_vk", 
-                            "site_vk_img")}
+                "Социальные сети",
+                {
+                    "fields": (
+                        "site_vk",
+                        "site_vk_img",
+                        "site_ok",
+                        "site_ok_img",
+                        "site_telegram",
+                        "site_telegram_img",
+                        "site_whatsapp",
+                        "site_whatsapp_img",
+                        "site_youtube",
+                        "site_youtube_img",
+                        "site_instagram",
+                        "site_instagram_img",
+                        "site_facebook",
+                        "site_facebook_img",
+                        "site_twitter",
+                        "site_twitter_img",
+                        "site_linkedin",
+                        "site_linkedin_img",
+                    )
+                },
             ),
             (
-                "Соц-сети: OK", 
-                {"fields": ("site_ok", 
-                            "site_ok_img")}
+                "Контакты и время работы",
+                {
+                    "fields": (
+                        "site_address",
+                        "site_phone_1",
+                        "site_phone_2",
+                        "site_email",
+                        "site_work_time",
+                    )
+                },
             ),
-            (
-                "Соц-сети: Facebook", 
-                {"fields": ("site_facebook", 
-                            "site_facebook_img")}
-            ),
-            (
-                "Соц-сети: LinkedIn", 
-                {"fields": ("site_linkedin", 
-                            "site_linkedin_img")}
-            ),
-            (
-                "Соц-сети: Instagram", 
-                {"fields": ("site_instagram", 
-                            "site_instagram_img")}
-            ),
-            (
-                "Соц-сети: Twitter", 
-                {"fields": ("site_twitter", 
-                            "site_twitter_img")}
-            ),
-            (
-                "Соц-сети: Telegram", 
-                {"fields": ("site_telegram", 
-                            "site_telegram_img")}
-            ),
-            (
-                "Соц-сети: WhatsApp", 
-                {"fields": ("site_whatsapp", 
-                            "site_whatsapp_img")}
-            ),
-            (
-                "Соц-сети: YouTube", 
-                {"fields": ("site_youtube", 
-                            "site_youtube_img")}
-            ),
-            (
-                "Контакты", {"fields": ("site_address", 
-                                        "site_phone_1", 
-                                        "site_phone_2", 
-                                        "site_email")
-                            }
-            ),
-            ("Время работы", {"fields": ("site_work_time",)}),
         )
 
     def has_delete_permission(self, request, obj=None):
@@ -187,9 +180,6 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     
     def youtube_img_preview(self, obj):
         return self.social_img_preview(obj, 'site_youtube_img')
-
-    # Опционально: добавляем в list_display превью иконок
-    list_display = ["site_title", "is_active", "vk_img_preview", "telegram_img_preview"]
 
 
 @admin.register(Page)

@@ -1525,3 +1525,353 @@ textarea.ck-source-editing-area__textarea {
     border-radius: 6px !important;
     padding: 4px 10px !important;
 }
+
+
+/* ==========================================================================
+   CHANGE FORM LAYOUT & POSITIONING (Jazzmin 3 / AdminLTE 4 / Bootstrap 5)
+   ========================================================================== */
+
+/* Page Header & Bootstrap 5 Breadcrumbs */
+.app-content-header {
+    padding: 1rem 0.5rem 0.75rem !important;
+}
+
+.app-content-header h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.app-content-header .breadcrumb {
+    background: transparent !important;
+    margin-bottom: 0 !important;
+    padding: 0.25rem 0 !important;
+    font-size: 0.84rem;
+}
+
+.app-content-header .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-muted);
+}
+
+.app-content-header .breadcrumb-item a {
+    color: #818cf8;
+    font-weight: 500;
+}
+
+.app-content-header .breadcrumb-item a:hover {
+    color: #ffffff;
+}
+
+.app-content-header .breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+
+/* Main Change Form Grid */
+body.change-form #content-main > form > .row {
+    align-items: flex-start;
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+}
+
+body.change-form #content-main > form > .row > .col-lg-9 > .card {
+    border-radius: 18px !important;
+    margin-bottom: 1.5rem;
+}
+
+body.change-form #content-main > form > .row > .col-lg-9 > .card > .card-body {
+    padding: 1.5rem !important;
+}
+
+/* Horizontal Tabs (#jazzy-tabs) */
+#jazzy-tabs.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    border-bottom: 1px solid var(--glass-border) !important;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem !important;
+}
+
+#jazzy-tabs.nav-tabs .nav-item {
+    margin-bottom: 0;
+}
+
+#jazzy-tabs.nav-tabs .nav-link {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1rem !important;
+    transition: all 0.2s ease !important;
+}
+
+#jazzy-tabs.nav-tabs .nav-link:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+#jazzy-tabs.nav-tabs .nav-link.active {
+    background: var(--p-accent) !important;
+    border-color: var(--p-accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px var(--p-accent-glow) !important;
+}
+
+/* Flatten Nested Card Inside Tab Pane (prevents double borders & giant p-5) */
+body.change-form .tab-content > .tab-pane > .card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+body.change-form .tab-content > .tab-pane > .card:hover {
+    border-color: transparent !important;
+}
+
+body.change-form .tab-content > .tab-pane > .card > .card-body,
+body.change-form .tab-content > .tab-pane > .card > .p-5 {
+    padding: 0.25rem 0 0 !important;
+}
+
+/* Form Field Rows inside Fieldsets */
+body.change-form .form-group {
+    padding: 0.9rem 0;
+    margin-bottom: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.change-form .form-group:first-child {
+    padding-top: 0.25rem;
+}
+
+body.change-form .form-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+}
+
+body.change-form .form-group > .row {
+    align-items: flex-start;
+    row-gap: 0.4rem;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+body.change-form .form-group > .row > label {
+    padding-left: 0;
+    padding-right: 1rem;
+    padding-top: 0.55rem;
+    margin-bottom: 0 !important;
+    color: #cbd5e1 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.35;
+}
+
+body.change-form .form-group > .row > div[class*="col-"] {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Full-width Inputs, Textareas, Selects & TinyMCE inside Change Forms */
+body.change-form .form-group input[type="text"],
+body.change-form .form-group input[type="email"],
+body.change-form .form-group input[type="url"],
+body.change-form .form-group input[type="number"],
+body.change-form .form-group input[type="password"],
+body.change-form .form-group input[type="tel"],
+body.change-form .form-group textarea,
+body.change-form .form-group select:not([multiple]),
+body.change-form .form-group .vTextField,
+body.change-form .form-group .vLargeTextField,
+body.change-form .form-group .vURLField,
+body.change-form .form-group .select2-container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+body.change-form .form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+body.change-form .form-group input[type="checkbox"] {
+    margin-top: 0.55rem;
+}
+
+body.change-form .form-group .help-block {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    line-height: 1.4;
+}
+
+body.change-form .form-group .help-block.red,
+body.change-form .form-group .help-block.text-red,
+body.change-form .form-group .errorlist {
+    color: #f87171 !important;
+    list-style: none;
+    padding-left: 0;
+    margin: 0.35rem 0 0;
+    font-weight: 500;
+}
+
+/* Clearable File Upload Widget (logo, favicon, social icons, etc.) */
+body.change-form p.file-upload {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    word-break: break-word;
+}
+
+body.change-form p.file-upload a {
+    color: #818cf8;
+    font-weight: 500;
+}
+
+body.change-form p.file-upload a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+body.change-form p.file-upload .clearable-file-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+body.change-form p.file-upload .clearable-file-input input[type="checkbox"] {
+    margin: 0 !important;
+    accent-color: #ef4444 !important;
+}
+
+body.change-form p.file-upload .clearable-file-input label {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fca5a5 !important;
+    font-size: 0.78rem !important;
+    cursor: pointer;
+}
+
+body.change-form p.file-upload input[type="file"] {
+    margin-top: 0.65rem;
+}
+
+/* TinyMCE Container Polish */
+body.change-form .tox-tinymce {
+    width: 100% !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Sticky Right Action Panel (#jazzy-actions) */
+body.change-form #jazzy-actions {
+    position: sticky;
+    top: 72px;
+    background: var(--p-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+body.change-form #jazzy-actions > .d-flex:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.6rem !important;
+}
+
+body.change-form #jazzy-actions input[type="submit"],
+body.change-form #jazzy-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 10px !important;
+    justify-content: center;
+}
+
+body.change-form #jazzy-actions input[name="_save"] {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+}
+
+body.change-form #jazzy-actions input[name="_save"]:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+body.change-form #jazzy-actions input[name="_continue"],
+body.change-form #jazzy-actions input[name="_addanother"] {
+    background: rgba(99, 102, 241, 0.14) !important;
+    color: #c7d2fe !important;
+    border: 1px solid rgba(99, 102, 241, 0.35) !important;
+}
+
+body.change-form #jazzy-actions input[name="_continue"]:hover,
+body.change-form #jazzy-actions input[name="_addanother"]:hover {
+    background: var(--p-accent) !important;
+    color: #ffffff !important;
+    border-color: var(--p-accent) !important;
+}
+
+body.change-form #jazzy-actions .object-tools {
+    flex-direction: column !important;
+    justify-content: stretch !important;
+    padding: 0.85rem 0 0 0 !important;
+    margin: 0.25rem 0 0 0 !important;
+    border-top: 1px solid var(--glass-border);
+    gap: 0.5rem !important;
+}
+
+body.change-form #jazzy-actions .object-tools a {
+    width: 100%;
+    justify-content: center;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+}
+
+body.change-form #jazzy-actions .object-tools a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+@media (max-width: 991.98px) {
+    body.change-form #jazzy-actions {
+        position: static;
+    }
+
+    body.change-form .form-group > .row > label {
+        padding-top: 0;
+        padding-right: 0;
+    }
+}
